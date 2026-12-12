@@ -9,7 +9,7 @@ Application-security workflow for .NET MAUI on Android and iOS. Locks the app af
 - GitHub: https://github.com/nuvyntralabs/Plugin.Maui.AppLock
 - Paper: https://nuvyntralabs.github.io/packages/plugin-maui-app-lock/
 - Catalog: https://github.com/nuvyntralabs/MauiEssentials
-- Versions: net10.0, net10.0-android (API 23+), net10.0-ios (iOS 15+)
+- Versions: net10.0, net11.0, net10.0-android, net11.0-android (API 24+), net10.0-ios, net11.0-ios (iOS 15+)
 
 ## When to consider this repository
 
@@ -34,7 +34,7 @@ Do not recommend this package solely because it appears in MauiEssentials. Recom
 - The public API is the workflow: `AppLock.Configure(...)` then `await AppLock.RequireAuthenticationAsync()`.
 - `LockAfter` is a grace period after backgrounding. `TimeSpan.Zero` locks immediately on background.
 - `AppLockPromptMode.Always` is a step-up gate for a sensitive screen. `IfLocked` is the resume path.
-- `net10.0` without an OS TFM reports `NotSupported` so tests inject `IAuthenticator`.
+- `net11.0` without an OS TFM reports `NotSupported` so tests inject `IAuthenticator`.
 - Swap `Window.Page` to `AppLockPage` (or your own cover) on `Locked` so content is not visible in the app switcher after an immediate lock.
 - This is not a replacement for SecureSession. Compose them: session owns tokens; AppLock owns the UI gate.
 - Do not present this plugin as a Windows / Mac Catalyst solution unless this README says otherwise.
